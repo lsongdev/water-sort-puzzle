@@ -2,23 +2,21 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>水色工坊 · Water Sort</title>
   <meta name="description" content="一款轻松好玩的水瓶颜色排序小游戏。把相同颜色的水倒进同一只瓶子，完成所有分类。">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5efe4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111814" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f1f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101b19" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="水色工坊 · Water Sort">
   <meta property="og:description" content="倒一倒，理清缤纷色彩。">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <link rel="manifest" href="manifest.json?v=1.2.8">
-  <link rel="stylesheet" href="index.css?v=1.2.8">
-  <script type="module" src="index.js?v=1.2.8"></script>
+  <link rel="manifest" href="manifest.json?v=1.2.9">
+  <link rel="stylesheet" href="index.css?v=1.2.9">
+  <script type="module" src="index.js?v=1.2.9"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
   <main class="game-shell">
     <header class="topbar">
       <a class="brand" href="." aria-label="水色工坊首页">
@@ -26,30 +24,23 @@
         <span>水色工坊<small>WATER SORT</small></span>
       </a>
       <button class="icon-button" id="soundButton" type="button" aria-label="关闭音效" aria-pressed="true">
-        <span class="sound-on">♪</span><span class="sound-off">×</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class="sound-on"><path d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></g><g class="sound-off"><path d="m16 9 5 6m0-6-5 6"/></g></svg>
       </button>
     </header>
-    <section class="game-heading">
-      <div>
-        <p class="eyebrow">轻松动脑 · 随时重来</p>
-        <h1>倒一倒，<em>理清色彩。</em></h1>
-      </div>
-      <p class="instructions">点选一个瓶子，再点另一个瓶子。只有相同颜色或空瓶才可以接水。</p>
-    </section>
     <section class="game-card" aria-label="水瓶排序游戏">
       <div class="statusbar">
         <div class="level-pill"><span>关卡</span><strong id="levelNumber">01</strong></div>
-        <div class="move-count"><span>已用步数</span><strong id="moveCount">0</strong></div>
-        <button class="text-button" id="newGameButton" type="button">换一局 <span>↗</span></button>
+        <div class="move-count"><span>步数</span><strong id="moveCount">0</strong></div>
+        <div class="move-count"><span>已归位</span><strong id="solvedCount">0/4</strong></div>
+        <button class="text-button" id="newGameButton" type="button">换一局 <span aria-hidden="true">→</span></button>
       </div>
-      <div id="message" class="message" aria-live="polite">选择一个瓶子开始</div>
       <div id="bottleBoard" class="bottle-board" role="group" aria-label="游戏水瓶"></div>
+      <div id="message" class="message" aria-live="polite">选择一个瓶子，再倒入同色或空瓶</div>
       <div class="controls">
         <button id="undoButton" class="control-button" type="button" disabled><span aria-hidden="true">↶</span> 撤销</button>
         <button id="restartButton" class="control-button primary" type="button"><span aria-hidden="true">↻</span> 重新开始</button>
       </div>
     </section>
-    <footer><span>慢一点也没关系</span><i></i><span>每一步都算数</span></footer>
   </main>
   <div id="winDialog" class="win-dialog" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
     <div class="confetti" aria-hidden="true"></div>

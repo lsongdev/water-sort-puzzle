@@ -4,6 +4,7 @@ const COLOR_NAMES = ['珊瑚红', '蜂蜜黄', '湖水蓝', '薄荷绿', '鸢尾
 const $ = selector => document.querySelector(selector);
 const board = $('#bottleBoard');
 const moveCount = $('#moveCount');
+const solvedCount = $('#solvedCount');
 const levelNumber = $('#levelNumber');
 const message = $('#message');
 const undoButton = $('#undoButton');
@@ -68,7 +69,7 @@ function startLevel(nextLevel = level) {
   moves = 0;
   history = [];
   winDialog.hidden = true;
-  message.textContent = '选择一个瓶子开始';
+  message.textContent = '选择一个瓶子，再倒入同色或空瓶';
   render();
 }
 
@@ -76,11 +77,14 @@ function render() {
   levelNumber.textContent = String(level).padStart(2, '0');
   moveCount.textContent = moves;
   undoButton.disabled = history.length === 0;
+  board.style.setProperty('--count', bottles.length);
+  board.style.setProperty('--half-count', Math.ceil(bottles.length / 2));
+  solvedCount.textContent = `${bottles.filter(isCompleteBottle).length}/${bottles.length - 2}`;
   board.innerHTML = '';
   bottles.forEach((contents, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = `bottle-wrap${selected === index ? ' selected' : ''}`;
+    button.className = `bottle-wrap${selected === index ? ' selected' : ''}${isCompleteBottle(contents) ? ' complete' : ''}`;
     const topColor = contents.length ? COLOR_NAMES[contents.at(-1)] : '';
     button.setAttribute('aria-label', contents.length ? `第 ${index + 1} 个瓶子，顶层是${topColor}，共 ${contents.length} 层` : `第 ${index + 1} 个瓶子，空瓶`);
     button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
@@ -147,7 +151,7 @@ async function handleBottleClick(index, element) {
   selected = null;
   message.textContent = `倒入了 ${amount} 层颜色`;
   render();
-  if (isSolved()) setTimeout(showWin, 380);
+  if (isSolved()) setTimeout(() => { if (!animating && isSolved()) showWin(); }, 380);
 }
 
 async function animatePour(from, to, amount, color) {
@@ -167,7 +171,7 @@ async function animatePour(from, to, amount, color) {
     x: targetBottleRect.left + targetBottleRect.width / 2,
     y: targetBottleRect.top + 4,
   };
-  const streamHeight = 56;
+  const streamHeight = Math.min(56, Math.max(25, targetBottleRect.height * .32));
   const direction = targetMouth.x >= sourceMouth.x ? 'right' : 'left';
   const anchor = document.createElement('span');
   anchor.className = `mouth-anchor mouth-anchor-${direction}`;
@@ -199,7 +203,7 @@ async function animatePour(from, to, amount, color) {
     x: targetMouth.x - (base.x + pivot.x + rotatedLip.x),
     y: targetMouth.y - streamHeight - (base.y + pivot.y + rotatedLip.y),
   };
-  const lift = Math.min(96, 48 + Math.abs(end.x) * .16);
+  const lift = Math.min(76, 36 + Math.abs(end.x) * .12, Math.max(0, targetMouth.y - streamHeight - 22));
   const control = {
     x: (start.x + end.x) / 2,
     y: Math.min(start.y, end.y) - lift,
@@ -299,8 +303,12 @@ function reject(element, text) {
   playTone(180, .07);
 }
 
+function isCompleteBottle(bottle) {
+  return bottle.length === CAPACITY && bottle.every(color => color === bottle[0]);
+}
+
 function isSolved() {
-  return bottles.every(bottle => !bottle.length || (bottle.length === CAPACITY && bottle.every(color => color === bottle[0])));
+  return bottles.every(bottle => !bottle.length || isCompleteBottle(bottle));
 }
 
 function showWin() {
