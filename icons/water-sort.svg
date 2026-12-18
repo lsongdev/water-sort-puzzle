@@ -9,20 +9,22 @@
     <path id="tube" d="M0 0h60v117a30 30 0 0 1-60 0z"/>
   </defs>
   <path fill="url(#jade)" d="M0 0h512v512H0z"/>
-  <ellipse cx="256" cy="374" rx="141" ry="16" fill="#062d28" opacity=".36"/>
-  <g transform="translate(139 201)">
-    <use href="#tube" fill="url(#glass)" stroke="#dcfbec" stroke-width="7"/>
-    <path d="M5 77q24-13 50 0v40a25 25 0 0 1-50 0z" fill="#ff8e8a"/>
-    <path d="M-4 0h68M12 17v35" fill="none" stroke="#effff7" stroke-width="7" stroke-linecap="round"/>
-  </g>
-  <g transform="translate(226 149)">
-    <use href="#tube" transform="scale(1 1.36)" fill="url(#glass)" stroke="#dcfbec" stroke-width="7"/>
-    <path d="M5 65q24-13 50 0v94a25 34 0 0 1-50 0z" fill="#ffd36a"/>
-    <path d="M-4 0h68M12 17v23" fill="none" stroke="#effff7" stroke-width="7" stroke-linecap="round"/>
-  </g>
-  <g transform="translate(313 178)">
-    <use href="#tube" transform="scale(1 1.16)" fill="url(#glass)" stroke="#dcfbec" stroke-width="7"/>
-    <path d="M5 77q24-13 50 0v59a25 30 0 0 1-50 0z" fill="#76e5bd"/>
-    <path d="M-4 0h68M12 17v36" fill="none" stroke="#effff7" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(256 256) scale(1.48) translate(-256 -256)">
+    <ellipse cx="256" cy="374" rx="141" ry="16" fill="#062d28" opacity=".36"/>
+    <g transform="translate(139 201)">
+      <use href="#tube" fill="url(#glass)" stroke="#dcfbec" stroke-width="7"/>
+      <path d="M5 77q24-13 50 0v40a25 25 0 0 1-50 0z" fill="#ff8e8a"/>
+      <path d="M-4 0h68M12 17v35" fill="none" stroke="#effff7" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(226 149)">
+      <use href="#tube" transform="scale(1 1.36)" fill="url(#glass)" stroke="#dcfbec" stroke-width="7"/>
+      <path d="M5 65q24-13 50 0v94a25 34 0 0 1-50 0z" fill="#ffd36a"/>
+      <path d="M-4 0h68M12 17v23" fill="none" stroke="#effff7" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(313 178)">
+      <use href="#tube" transform="scale(1 1.16)" fill="url(#glass)" stroke="#dcfbec" stroke-width="7"/>
+      <path d="M5 77q24-13 50 0v59a25 30 0 0 1-50 0z" fill="#76e5bd"/>
+      <path d="M-4 0h68M12 17v36" fill="none" stroke="#effff7" stroke-width="7" stroke-linecap="round"/>
+    </g>
   </g>
 </svg>
